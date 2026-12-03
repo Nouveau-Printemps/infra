@@ -2,4 +2,4 @@ install:
     -scdoc < syslogify.8.scd > syslogify.8
     install -m 755 syslogify.py /usr/local/bin/syslogify
     install -m 755 ip-analyze.py /usr/local/bin/ip-analyze
-    -install -D syslogify.8 /usr/local/man/man8/
+    -install -D -t /usr/local/man/man8/ syslogify.8

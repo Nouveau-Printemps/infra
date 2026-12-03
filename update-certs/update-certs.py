@@ -81,7 +81,9 @@ def is_wildcard(domain):
 def gen_base(group, email, data, cmd):
     if len(data) == 0:
         return None
-    cmd = ["lego", cmd, "--email", email, "--path", group, "-a", "--pem"]
+    cmd = ["lego", cmd, "--email", email, "--path",
+           # request EC384 instead of EC256 before ML-{DSA,KEM} is widely deployed
+           group, "-a", "--pem", "-k" "EC384"]
     if server != None:
         cmd.append("--server")
         cmd.append(server)
