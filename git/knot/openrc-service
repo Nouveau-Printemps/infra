@@ -4,25 +4,26 @@ supervisor=supervise-daemon
 name="Tangled Knot"
 description=""
 
-directory="/var/git"
+directory="/var/lib/knot"
 
-command=/usr/local/bin/knot
-command_args="server"
+knot_config=${KNOT_CONFIG:-"/var/lib/knot/config.toml"}
+command=/usr/local/bin/knot-server
+command_args="--config '$knot_config'"
+
 command_user=git:git
 
-export KNOT_REPO_SCAN_PATH
-export KNOT_SERVER_HOSTNAME
-export KNOT_SERVER_OWNER
-export KNOT_SERVER_DB_PATH
-export KNOT_SERVER_LISTEN_ADDR
+output_log="/var/log/knot.log"
+error_log="/var/log/knot.log"
+
+. /etc/atproto/knot.env
+export KNOT_MASTER_KEY
+export KNOT_LEGACY_ADMIN_SECRET
 
 depend() {
-        need net localmount cgroups
-        after firewall
+    need net localmount cgroups
+    after firewall
 }
 
 start_pre() {
-    checkpath -d -m 750 -o "$command_user" $KNOT_REPO_SCAN_PATH
-    checkpath -f -m 750 -o "$command_user" $KNOT_SERVER_DB_PATH
-    checkpath -f -m 640 -o "git:atproto" "/var/log/knot.log"
+    checkpath -f -m 640 -o "git:atproto" "$output_log"
 }
